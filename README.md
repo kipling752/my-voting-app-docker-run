@@ -63,3 +63,52 @@ The voting application only accepts one vote per client browser. It does not reg
 This isn't an example of a properly architected perfectly designed distributed app... it's just a simple
 example of the various types of pieces and languages you might see (queues, persistent data, etc), and how to
 deal with them in Docker at a basic level.
+
+# 🚀 Example Voting App - Déploiement sur AWS EC2
+
+Cette application est un exemple d’architecture **microservices** utilisant **Docker** et **Docker Compose**.  
+Elle permet aux utilisateurs de voter entre deux choix, et d’afficher les résultats en temps réel.
+
+---
+
+## 🔹 Prérequis
+
+- Une instance **AWS EC2** (Amazon Linux 2 / Ubuntu / CentOS).
+- **Docker** et **Docker Compose** installés.
+- Ports **8080** et **8081** ouverts dans le **Security Group** AWS.
+
+---
+
+## 🔹 Installation & Déploiement
+
+1. **Connexion à votre instance EC2**
+   ```bash
+   ssh -i "ma-cle.pem" ec2-user@<IP_PUBLIC_EC2>
+
+## Cloner le dépôt
+ ```
+git clone https://github.com/dockersamples/example-voting-app.git
+cd example-voting-app
+ ```
+
+## Créer le script de déploiement
+ ```
+nano deploy.sh
+ ```
+
+## Contenu du fichier deploy.sh :
+ ```
+#!/bin/bash
+# Arrêter les conteneurs existants
+docker compose down || true
+ ```
+## Démarrer l’application
+ ```
+docker compose up -d
+ ```
+
+## Donner les droits d’exécution et lancer
+```
+chmod +x deploy.sh
+./deploy.sh
+```
